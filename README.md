@@ -19,8 +19,24 @@ closed. The panel only polls while it is open.
 omarchy plugin add https://github.com/mcarvalho21/omarchy-sonos.git --enable
 ```
 
-Needs Sonos speakers on the same local network. Update later with
-`omarchy plugin update mc.sonos`.
+Needs Sonos speakers on the same local network. Update later with:
+
+```bash
+omarchy plugin update mc.sonos
+```
+
+## Remove
+
+```bash
+omarchy plugin remove mc.sonos
+```
+
+To also remove the cached speaker IP/RTT hints file (if present), delete `~/.cache/mc-sonos-seeds.json`.
+
+## Dependencies
+
+- **Runtime (included on stock Omarchy):** `python3`, `python-dbus`, `python-gobject`, and `quickshell` (Omarchy shell). `sonos-mpris.py` uses only the Python standard library plus system D-Bus/GLib bindings—no third-party PyPI packages.
+- **Optional:** `avahi` (`avahi-browse`) for fast mDNS speaker discovery (automatically falls back to pure-Python SSDP if absent), `node` for running the `Model.js` unit tests, and `wtype` + `wf-recorder` + `ffmpeg` only if regenerating `docs/demo.gif`.
 
 ## Bar
 
@@ -79,3 +95,7 @@ omarchy plugin validate ~/.config/omarchy/plugins/mc.sonos
 
 Set `MC_SONOS_DEBUG=1` in the daemon environment to log SOAP/GENA/recovery
 diagnostics to stderr.
+
+## License
+
+[MIT](LICENSE)
